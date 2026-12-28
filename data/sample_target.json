@@ -1,0 +1,18 @@
+{
+  "notice": "Synthetic training case. No real company or transaction is represented.",
+  "case_id": "SAMPLE-MA-001",
+  "sector": "industrial services",
+  "currency": "EUR",
+  "financial_year": "FY2025",
+  "revenue_m": 125.0,
+  "ebitda_m": 18.5,
+  "net_debt_m": 22.0,
+  "screening": [
+    {"criterion":"strategic_fit","weight":0.30,"score":4.0,"evidence_confidence":0.85},
+    {"criterion":"market_position","weight":0.20,"score":3.5,"evidence_confidence":0.70},
+    {"criterion":"financial_quality","weight":0.20,"score":3.0,"evidence_confidence":0.80},
+    {"criterion":"operational_fit","weight":0.15,"score":4.0,"evidence_confidence":0.60},
+    {"criterion":"technology_and_cyber","weight":0.15,"score":3.0,"evidence_confidence":0.45}
+  ],
+  "limits": ["Illustrative assumptions", "No external validation", "No investment recommendation"]
+}
