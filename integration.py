@@ -1,5 +1,6 @@
 """Post-merger integration governance and synergy tracking."""
 from dataclasses import dataclass
+from math import isfinite
 from typing import Sequence
 
 class IntegrationInputError(ValueError):
@@ -43,6 +44,21 @@ def validate_integration(workstreams: Sequence[Workstream]) -> dict:
         rows.append({"workstream_id":w.workstream_id,"name":w.name,"day_one_critical":w.day_one_critical,
                      "status":w.status,"dependencies":list(w.dependency_ids),
                      "owner":w.accountable_owner,"sponsor":w.executive_sponsor})
+    graph={w.workstream_id:w.dependency_ids for w in workstreams}
+    visiting=set()
+    visited=set()
+    def visit(node):
+        if node in visiting:
+            raise IntegrationInputError("dependency cycle detected")
+        if node in visited:
+            return
+        visiting.add(node)
+        for dependency in graph[node]:
+            visit(dependency)
+        visiting.remove(node)
+        visited.add(node)
+    for node in graph:
+        visit(node)
     open_critical=[w.workstream_id for w in workstreams if w.day_one_critical and w.status!="COMPLETE"]
     blocked=[w.workstream_id for w in workstreams if w.status=="BLOCKED"]
     return {"workstreams":rows,"day_one_critical_open":open_critical,"blocked_workstreams":blocked,
@@ -55,9 +71,10 @@ def track_synergies(items: Sequence[Synergy]) -> dict:
         raise IntegrationInputError("synergy identifiers must be present and unique")
     rows=[]
     for x in items:
-        if min(x.baseline,x.target_run_rate,x.realised_to_date,x.implementation_cost)<0:
-            raise IntegrationInputError("financial values must be non-negative")
-        if not x.owner.strip() or not x.evidence_reference.strip():
+        values=(x.baseline,x.target_run_rate,x.realised_to_date,x.implementation_cost)
+        if any(not isfinite(value) or value<0 for value in values):
+            raise IntegrationInputError("financial values must be finite and non-negative")
+        if not x.description.strip() or not x.owner.strip() or not x.evidence_reference.strip():
             raise IntegrationInputError("owner and evidence reference are required")
         if x.status not in {"IDENTIFIED","VALIDATED","IN_DELIVERY","REALISING","SUSTAINED","AT_RISK"}:
             raise IntegrationInputError("invalid synergy status")
