@@ -73,7 +73,8 @@ def evaluate_deal_gates(gates: Sequence[DealGate]) -> dict:
             raise DiligenceInputError("gate description and rationale are required")
     failed=[g.gate_id for g in gates if g.status=="FAIL"]
     pending=[g.gate_id for g in gates if g.status=="PENDING"]
-    outcome="BLOCKED" if failed else "HOLD_PENDING_REVIEW" if pending else "GATES_RECORDED_AS_PASSED"
+    passed=[g.gate_id for g in gates if g.status=="PASS"]
+    outcome="BLOCKED" if failed else "HOLD_PENDING_REVIEW" if pending or not passed else "GATES_RECORDED_AS_PASSED"
     return {"outcome":outcome,"failed_gate_ids":failed,"pending_gate_ids":pending,
             "gates":[g.__dict__ for g in gates],
             "note":"Recording passed gates is not legal, regulatory, board or investment approval."}
