@@ -29,6 +29,7 @@ Python 3.11 ou supérieur. Aucune dépendance tierce à l'exécution.
 python -m unittest discover -v
 python diligence.py
 python integration.py
+python run_sample.py
 ```
 
 ## Discipline de décision
@@ -41,7 +42,7 @@ Toutes les données d'exemple sont synthétiques. Ne publiez aucune donnée pers
 ## Parcours
 Développement corporate et stratégie ; audits d'acquisition RSSI et DSI ; conseil en risques et gouvernance ; recherche en management international ; évaluation institutionnelle des investissements ; développement d'entreprise.
 
-## Langues
-Voir le [README anglais](README.md). La méthodologie, le dictionnaire, la gouvernance et la spécification comportent un contenu substantiel en français et en anglais.
+## Étude de cas et langues
+Voir l'[étude de cas bilingue](docs/CASE_STUDY_EN_FR.md) et le [README anglais](README.md). La méthodologie, le dictionnaire, la gouvernance et la spécification comportent un contenu substantiel en français et en anglais.
 
 Licence MIT.
