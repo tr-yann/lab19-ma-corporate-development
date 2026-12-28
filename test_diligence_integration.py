@@ -29,5 +29,15 @@ class IntegrationTests(unittest.TestCase):
     def test_net_synergy(self):
         s=Synergy("S1","Licence savings",0,100,40,10,"CFO","FIN-1","REALISING")
         self.assertEqual(track_synergies([s])["net_realised_to_date"],30)
+    def test_dependency_cycle_rejected(self):
+        a=Workstream("W1","Identity","CIO","IAM",True,"COMPLETE",("W2",))
+        b=Workstream("W2","Network","CIO","Network lead",True,"COMPLETE",("W1",))
+        with self.assertRaises(IntegrationInputError): validate_integration([a,b])
+    def test_non_finite_synergy_rejected(self):
+        s=Synergy("S1","Licence savings",0,100,float("nan"),10,"CFO","FIN-1","REALISING")
+        with self.assertRaises(IntegrationInputError): track_synergies([s])
+    def test_all_not_applicable_gates_do_not_pass(self):
+        result=evaluate_deal_gates([DealGate("G1","No applicable approval","NOT_APPLICABLE","Scope not established")])
+        self.assertEqual(result["outcome"],"HOLD_PENDING_REVIEW")
 
 if __name__=="__main__": unittest.main()
