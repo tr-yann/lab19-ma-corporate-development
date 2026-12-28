@@ -29,6 +29,7 @@ Python 3.11 or later. No runtime third-party dependencies.
 python -m unittest discover -v
 python diligence.py
 python integration.py
+python run_sample.py
 ```
 
 ## Decision discipline
