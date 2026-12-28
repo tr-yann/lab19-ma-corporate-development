@@ -43,6 +43,6 @@ All sample data is synthetic. Do not commit personal, privileged, confidential o
 Corporate development and strategy; CISO and CIO transaction diligence; enterprise risk and governance consulting; international management research; institutional investment appraisal; enterprise development.
 
 ## Worked case and language
-See the [bilingual worked case study](docs/CASE_STUDY_EN_FR.md) and [README.fr.md](README.fr.md). Methodology, data dictionary, governance and specification contain substantive English and French material.
+See the [bilingual worked case study](docs/CASE_STUDY.en-fr.md) and [README.fr.md](README.fr.md). Methodology, data dictionary, governance and specification contain substantive English and French material.
 
 MIT License.
