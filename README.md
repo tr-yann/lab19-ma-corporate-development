@@ -1,4 +1,4 @@
-[English](#english-version) | [Français](#version-française)
+[English](#english-version) | [Français](#french-version)
 
 <a id="english-version"></a>
 
@@ -53,7 +53,7 @@ MIT License.
 
 ---
 
-<a id="version-française"></a>
+<a id="french-version"></a>
 
 # Laboratoire 19 : Fusions-acquisitions, développement corporate et gouvernance des investissements
 
